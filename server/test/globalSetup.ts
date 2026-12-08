@@ -6,7 +6,7 @@ export default function setup() {
   try {
     execSync('npx prisma migrate deploy', {
       stdio: 'pipe',
-      env: { ...process.env, DATABASE_URL: url },
+      env: { ...process.env, DATABASE_URL: url, DATABASE_URL_UNPOOLED: url },
     });
   } catch (err) {
     const out = (err as { stderr?: Buffer }).stderr?.toString() ?? '';
