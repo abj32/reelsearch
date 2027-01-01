@@ -15,6 +15,7 @@ const shared = {
 };
 
 export default defineConfig({
+  envDir: false, // tests set their own values, so they run where .env can't be read
   test: {
     projects: [
       {
